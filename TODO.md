@@ -12,6 +12,18 @@ This order differs from the PRD milestones in a few places:
 
 ---
 
+## Next up (as of 2026-12-03)
+
+Phase 3 code is in; Phase 4 is the core value and nothing of it exists yet beyond the `share_token`/`published_at` columns and a stub `/walk/:id/review` route.
+
+1. **Close out Phase 3 on the phone:** deploy, do one real walk (start, log events, kill/reopen the PWA mid-walk, finish). Fix whatever breaks before building on top of it.
+2. **Phase 0 leftover, needed before sharing works:** Cloudflare WAF skip rule so `/w/*` and link-preview bots (iMessage, WhatsApp) aren't challenged.
+3. **Phase 4, backend first:** publish endpoint + token, `/api/public/walks/{token}` with a report-safe schema, and the token/ownership tests.
+4. **Phase 4, frontend:** Review page → Share screen → `/w/:token` report page, then OG tags.
+5. Then field-test sharing with a real client before starting Phase 5 (GPS/maps).
+
+---
+
 ## Phase 0 — Hosting (mostly done)
 
 - [x] Cloudflare Tunnel `dogwalker-pwa` → `dogwalker.alenahan.net` (systemd: `cloudflared-dogwalker`)
