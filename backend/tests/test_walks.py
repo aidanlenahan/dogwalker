@@ -74,7 +74,7 @@ def test_retried_writes_are_idempotent(authed_client: TestClient, dog_id: int) -
     authed_client.post(f"/api/walks/{wid}/start", json=start)
     later = {"started_at": iso(T0 + timedelta(minutes=5))}
     r = authed_client.post(f"/api/walks/{wid}/start", json=later)
-    assert r.json()["started_at"].startswith("2026-10-01T12:00")  # first start wins
+    assert datetime.fromisoformat(r.json()["started_at"]) == T0  # first start wins
 
     event = {"id": str(uuid.uuid4()), "type": "poop", "timestamp": iso(T0)}
     assert authed_client.post(f"/api/walks/{wid}/events", json=event).status_code == 201
