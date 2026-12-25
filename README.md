@@ -62,7 +62,7 @@ cd frontend && npm test && npm run lint
 ```
 
 ```sh
-cd backend && uv run pytest      # needs DOGWALKER_TEST_DATABASE_URL; that database is wiped on every run
+cd backend && uv run pytest      # needs the database URLs from .env; the test database is wiped on every run
 ```
 
 ## Layout

@@ -23,6 +23,7 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U dogwalker" --health-interval 2s --health-retries 30
     env:
+      DOGWALKER_DATABASE_URL: postgresql+psycopg://dogwalker:ci@127.0.0.1:5432/dogwalker_test
       DOGWALKER_TEST_DATABASE_URL: postgresql+psycopg://dogwalker:ci@127.0.0.1:5432/dogwalker_test
     defaults:
       run:
