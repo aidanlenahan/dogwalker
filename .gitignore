@@ -20,3 +20,11 @@ dev-dist/
 
 
 testexports/
+
+# secrets
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+*.jks
