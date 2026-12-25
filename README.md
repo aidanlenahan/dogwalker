@@ -6,6 +6,8 @@ polished report.
 **Status:** work in progress. A walker can sign in, manage dogs, and run a walk from start to finish. The shareable
 report, the app's main point, is the next thing to build. See [TODO.md](TODO.md).
 
+<img src="docs/live-walk.png" alt="A walk in progress, with one-tap buttons for logging events" width="300">
+
 ## What works today
 
 - **Dogs:** add and edit dogs with owner names and notes.
