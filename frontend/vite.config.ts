@@ -47,7 +47,13 @@ export default defineConfig({
     host: process.env.VITE_HOST ?? '127.0.0.1',
     port: 5173,
     // Docker Compose overrides the target; natively the API runs on :8000.
-    proxy: { '/api': process.env.VITE_API_PROXY ?? 'http://127.0.0.1:8000' },
+    // changeOrigin stays off: the API rejects writes whose Origin doesn't match the Host.
+    proxy: {
+      '/api': {
+        target: process.env.VITE_API_PROXY ?? 'http://127.0.0.1:8000',
+        changeOrigin: false,
+      },
+    },
   },
   test: {
     environment: 'jsdom',
