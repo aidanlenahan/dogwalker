@@ -1,18 +1,79 @@
 # Dogwalker
 
-A PWA for recording dog walks and sharing a polished report with the dog's owner.
+A mobile web app for independent dog walkers: record a walk, log what happened, and (soon) text the owner a link to a
+polished report.
 
-Although this app is a work in progress, its aimed to have the following features:
-- GPS route in the format of a [Strava](https://www.strava.com/) post: the walker picks per walk: record live while the app is open, or record on a watch/other app (Garmin, Apple Watch, Strava) and upload the `.gpx` afterwards, with step-by-step help articles for each. A PWA can't track in the background on iOS, so a native app is a possible later step (see [PRD §13.1, §37.1](docs/PRD.md))
-- Push notification if live GPS recording stops (e.g. the phone locks mid-walk)
-- Quick stats of the walk for dog walker's convenience and correspondence in the form of checkboxes (i.e. went #1, went #2, played fetch, ate dinner)
-- Place to add photos
-- Description
-- Upon walk completion, sharable URL link with all walk details
+**Status:** work in progress. A walker can sign in, manage dogs, and run a walk from start to finish. The shareable
+report, the app's main point, is the next thing to build. See [TODO.md](TODO.md).
 
-End goals:
-- Dog walker public profile
-- Ability for client to review dog walker on public profile
-- network of dog walkers
-- Walkers and clients searchable
-- Messaging within the app
+## What works today
+
+- **Dogs:** add and edit dogs with owner names and notes.
+- **Walks:** start a walk, log pee, poop, water, food and notes with one tap, and finish it. The dashboard shows the
+  walk in progress, and past walks are listed.
+- **Local-first recording:** the active walk is saved on the phone and synced when it can be, so a refresh or a lost
+  connection doesn't lose it.
+- **Installable app (PWA)** with push notifications. If live GPS recording stops, for example because the phone locked,
+  the walker gets an alert.
+
+Accounts are created from the command line; there is no public sign-up.
+
+## Planned
+
+- A public report page for each walk, with an unguessable link and no login
+- Route maps, recorded live or uploaded as a `.gpx` file from a watch or Strava. A web app can't track in the
+  background on iOS ([test results](docs/gps-findings.md)).
+- Photos and a written summary
+- A public walker profile with client reviews
+
+The full plan is in [docs/PRD.md](docs/PRD.md).
+
+## Run it locally
+
+With Docker:
+
+```sh
+git clone https://github.com/aidanlenahan/dogwalker.git && cd dogwalker
+cp .env.example .env          # set POSTGRES_PASSWORD
+docker compose up
+```
+
+Once it's running, create a walker account in another terminal, then sign in at <http://localhost:5173>:
+
+```sh
+docker compose exec backend python -m app.cli create-user yourname --display-name "Your Name"
+```
+
+Without Docker you need Python 3.12+, [uv](https://docs.astral.sh/uv/), Node.js 22+ and PostgreSQL. Set the
+`DOGWALKER_*` values in `.env`, then run each half in its own terminal:
+
+```sh
+cd backend && uv sync && uv run alembic upgrade head && uv run uvicorn app.main:app --reload
+```
+
+```sh
+cd frontend && npm ci && npm run dev
+```
+
+## Tests
+
+```sh
+cd frontend && npm test && npm run lint
+```
+
+```sh
+cd backend && uv run pytest      # needs DOGWALKER_TEST_DATABASE_URL; that database is wiped on every run
+```
+
+## Layout
+
+| Path | What's there |
+|---|---|
+| `frontend/` | React, TypeScript and Vite app, with the service worker in `src/sw` |
+| `backend/` | FastAPI, SQLAlchemy and Alembic, with PostgreSQL |
+| `deploy/`, `cloudflared/` | systemd units, deploy script and Cloudflare Tunnel config |
+| `docs/` | Product plan and GPS findings |
+
+## License
+
+[MIT](LICENSE)
